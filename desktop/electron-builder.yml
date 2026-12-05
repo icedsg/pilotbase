@@ -11,6 +11,13 @@ asar: true
 afterPack: scripts/after-pack.js
 win:   { target: [{ target: nsis, arch: [x64] }], artifactName: "Pilotbase-Setup-${version}-win-x64.exe" }
 nsis:  { oneClick: true, perMachine: false }
+# Microsoft Store: `npm run dist:store` makes an unsigned MSIX/AppX package for Partner Center; the Store signs it.
+# Identity = Partner Center > the app > Product identity (Biz59 LLC account); displayName must be the reserved name.
+# The PyInstaller sidecar runs from the package's resources/sidecar (full trust); data stays under userData.
+appx:  { identityName: Biz59LLc.PilotbaseDatabaseClient, publisher: "CN=F38942FC-E729-4DC1-BABE-C02776242E42",
+         publisherDisplayName: "Biz59 LLc", applicationId: Pilotbase, displayName: "Pilotbase: Database Client",
+         backgroundColor: "#0a0a0a", languages: [en-US],
+         artifactName: "Pilotbase-${version}-win-x64-store.${ext}" }
 # macOS 14 Sonoma and later only: we build for the last few macOS versions.
 mac:   { target: [dmg], category: public.app-category.developer-tools,
          minimumSystemVersion: "14.0",

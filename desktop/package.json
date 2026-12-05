@@ -7,7 +7,8 @@
   "main": "dist/main/index.js",
   "scripts": {
     "dev": "tsc -p . && electron .",
-    "build": "tsc -p . && electron-builder"
+    "build": "tsc -p . && electron-builder",
+    "dist:store": "tsc -p . && electron-builder --win appx --x64 --publish never"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
